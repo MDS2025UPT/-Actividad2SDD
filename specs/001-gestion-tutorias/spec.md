@@ -13,9 +13,14 @@ tutorias, acuerdos, justificaciones, indicadores, reportes y auditoria.
 
 La universidad requiere sustituir hojas de calculo, documentos independientes y comunicacion
 informal por un sistema web centralizado de tutorias. El sistema permitira que estudiantes y
+tutores realicen sus actividades principales sin intervencion administrativa, y que coordinadores
 dispongan de informacion e indicadores actualizados para seguimiento y toma de decisiones.
 
 El alcance incluye autenticacion, control de acceso, administracion de personas y catalogos,
+disponibilidad, citas, sesiones, acuerdos, justificaciones, historiales, agenda, indicadores,
+reportes CSV y bitacora. No incluye aplicacion movil nativa, funcionamiento sin conexion,
+videollamadas, firma electronica, pagos, integraciones con calendarios o sistemas escolares,
+mensajeria SMS o WhatsApp, inteligencia artificial, ni diagnosticos psicologicos o medicos.
 
 ## Historias de Usuario y Pruebas
 
@@ -93,6 +98,7 @@ adecuado.
 **Requisitos relacionados**: RF-08, RF-14, RN-05, RN-06, RN-07.
 
 **Prueba independiente**: seleccionar tutor y fecha con espacios disponibles, reservados, inactivos
+y sin disponibilidad.
 
 **Criterios de aceptacion**:
 
@@ -104,9 +110,10 @@ adecuado.
 
 Como estudiante, quiero solicitar una cita con un tutor para recibir orientacion academica.
 
-**Requisitos relacionados**: RF-09, RF-10, RF-14, RF-30, RN-04 a RN-08.
+**Requisitos relacionados**: RF-09, RF-10, RF-14, RF-29, RN-04 a RN-08.
 
 **Prueba independiente**: reservar un horario disponible y verificar conflictos de tutor, estudiante
+y solicitud simultanea.
 
 **Criterios de aceptacion**:
 

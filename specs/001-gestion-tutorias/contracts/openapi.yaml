@@ -1,0 +1,109 @@
+openapi: 3.0.3
+info:
+  title: API de Tutorias Universitarias
+  version: v1
+  description: Contrato inicial de la API REST. Todas las rutas usan JSON y autenticacion por cookie.
+servers:
+  - url: /api/v1
+paths:
+  /auth/login:
+    post: { summary: Iniciar sesion, responses: { '200': { description: Sesion iniciada }, '400': { $ref: '#/components/responses/Problem' }, '401': { $ref: '#/components/responses/Problem' } } }
+  /auth/logout:
+    post: { summary: Cerrar sesion, responses: { '204': { description: Sesion cerrada } } }
+  /auth/change-password:
+    post: { summary: Cambiar contrasena, responses: { '204': { description: Contrasena actualizada }, '422': { $ref: '#/components/responses/Problem' } } }
+  /estudiantes:
+    get: { summary: Listar estudiantes paginados, responses: { '200': { description: Coleccion paginada } } }
+    post: { summary: Registrar estudiante, responses: { '201': { description: Estudiante creado }, '409': { $ref: '#/components/responses/Problem' }, '422': { $ref: '#/components/responses/Problem' } } }
+  /estudiantes/{id}:
+    get: { summary: Consultar estudiante, parameters: [ { $ref: '#/components/parameters/Id' } ], responses: { '200': { description: Estudiante }, '404': { $ref: '#/components/responses/Problem' } } }
+    put: { summary: Actualizar estudiante, parameters: [ { $ref: '#/components/parameters/Id' } ], responses: { '200': { description: Estudiante actualizado } } }
+  /estudiantes/{id}/estado:
+    patch: { summary: Activar o desactivar estudiante, parameters: [ { $ref: '#/components/parameters/Id' } ], responses: { '204': { description: Estado actualizado } } }
+  /tutores:
+    get: { summary: Listar tutores paginados, responses: { '200': { description: Coleccion paginada } } }
+    post: { summary: Registrar tutor, responses: { '201': { description: Tutor creado }, '409': { $ref: '#/components/responses/Problem' } } }
+  /tutores/{id}:
+    get: { summary: Consultar tutor, parameters: [ { $ref: '#/components/parameters/Id' } ], responses: { '200': { description: Tutor } } }
+    put: { summary: Actualizar tutor, parameters: [ { $ref: '#/components/parameters/Id' } ], responses: { '200': { description: Tutor actualizado } } }
+  /tutores/{id}/estado:
+    patch: { summary: Activar o desactivar tutor, parameters: [ { $ref: '#/components/parameters/Id' } ], responses: { '204': { description: Estado actualizado } } }
+  /programas:
+    get: { summary: Listar programas, responses: { '200': { description: Coleccion paginada } } }
+    post: { summary: Crear programa, responses: { '201': { description: Programa creado } } }
+  /programas/{id}:
+    put: { summary: Actualizar programa, parameters: [ { $ref: '#/components/parameters/Id' } ], responses: { '200': { description: Programa actualizado } } }
+  /periodos:
+    get: { summary: Listar periodos, responses: { '200': { description: Coleccion paginada } } }
+    post: { summary: Crear periodo, responses: { '201': { description: Periodo creado }, '422': { $ref: '#/components/responses/Problem' } } }
+  /periodos/{id}:
+    put: { summary: Actualizar periodo, parameters: [ { $ref: '#/components/parameters/Id' } ], responses: { '200': { description: Periodo actualizado } } }
+  /tutores/{id}/disponibilidades:
+    get: { summary: Consultar disponibilidad de tutor, parameters: [ { $ref: '#/components/parameters/Id' } ], responses: { '200': { description: Disponibilidades } } }
+    post: { summary: Crear disponibilidad, parameters: [ { $ref: '#/components/parameters/Id' } ], responses: { '201': { description: Bloque creado }, '409': { $ref: '#/components/responses/Problem' } } }
+  /tutores/{id}/horarios-disponibles:
+    get: { summary: Consultar horarios disponibles futuros, parameters: [ { $ref: '#/components/parameters/Id' } ], responses: { '200': { description: Horarios disponibles } } }
+  /disponibilidades/{id}:
+    put: { summary: Actualizar disponibilidad, parameters: [ { $ref: '#/components/parameters/Id' } ], responses: { '200': { description: Bloque actualizado } } }
+  /disponibilidades/{id}/estado:
+    patch: { summary: Activar o desactivar bloque futuro, parameters: [ { $ref: '#/components/parameters/Id' } ], responses: { '204': { description: Estado actualizado } } }
+  /citas:
+    get: { summary: Listar citas autorizadas y paginadas, responses: { '200': { description: Coleccion paginada } } }
+    post: { summary: Solicitar cita, responses: { '201': { description: Cita solicitada }, '409': { $ref: '#/components/responses/Problem' }, '422': { $ref: '#/components/responses/Problem' } } }
+  /citas/{id}:
+    get: { summary: Consultar cita autorizada, parameters: [ { $ref: '#/components/parameters/Id' } ], responses: { '200': { description: Cita }, '403': { $ref: '#/components/responses/Problem' } } }
+  /citas/{id}/confirmacion:
+    post: { summary: Confirmar cita, parameters: [ { $ref: '#/components/parameters/Id' } ], responses: { '200': { description: Cita confirmada }, '422': { $ref: '#/components/responses/Problem' } } }
+  /citas/{id}/cancelacion:
+    post: { summary: Cancelar cita, parameters: [ { $ref: '#/components/parameters/Id' } ], responses: { '200': { description: Cita cancelada }, '422': { $ref: '#/components/responses/Problem' } } }
+  /citas/{id}/reprogramacion:
+    post: { summary: Reprogramar cita, parameters: [ { $ref: '#/components/parameters/Id' } ], responses: { '200': { description: Cita reprogramada }, '409': { $ref: '#/components/responses/Problem' } } }
+  /citas/{id}/asistencia:
+    post: { summary: Registrar asistencia, parameters: [ { $ref: '#/components/parameters/Id' } ], responses: { '204': { description: Asistencia registrada } } }
+  /citas/{id}/inasistencia:
+    post: { summary: Registrar inasistencia, parameters: [ { $ref: '#/components/parameters/Id' } ], responses: { '204': { description: Inasistencia registrada } } }
+  /citas/{id}/tutoria:
+    get: { summary: Consultar tutoria, parameters: [ { $ref: '#/components/parameters/Id' } ], responses: { '200': { description: Tutoria } } }
+    post: { summary: Registrar tutoria, parameters: [ { $ref: '#/components/parameters/Id' } ], responses: { '201': { description: Tutoria registrada }, '422': { $ref: '#/components/responses/Problem' } } }
+  /tutorias/{id}/acuerdos:
+    get: { summary: Consultar acuerdos, parameters: [ { $ref: '#/components/parameters/Id' } ], responses: { '200': { description: Acuerdos } } }
+    post: { summary: Crear acuerdo, parameters: [ { $ref: '#/components/parameters/Id' } ], responses: { '201': { description: Acuerdo creado } } }
+  /acuerdos/{id}:
+    put: { summary: Actualizar acuerdo, parameters: [ { $ref: '#/components/parameters/Id' } ], responses: { '200': { description: Acuerdo actualizado } } }
+  /citas/{id}/justificacion:
+    get: { summary: Consultar justificacion, parameters: [ { $ref: '#/components/parameters/Id' } ], responses: { '200': { description: Justificacion } } }
+    post: { summary: Registrar justificacion, parameters: [ { $ref: '#/components/parameters/Id' } ], responses: { '201': { description: Justificacion creada }, '413': { $ref: '#/components/responses/Problem' }, '415': { $ref: '#/components/responses/Problem' } } }
+  /justificaciones/{id}/aprobacion:
+    post: { summary: Aprobar justificacion, parameters: [ { $ref: '#/components/parameters/Id' } ], responses: { '204': { description: Justificacion aprobada } } }
+  /justificaciones/{id}/rechazo:
+    post: { summary: Rechazar justificacion, parameters: [ { $ref: '#/components/parameters/Id' } ], responses: { '204': { description: Justificacion rechazada }, '422': { $ref: '#/components/responses/Problem' } } }
+  /historial:
+    get: { summary: Consultar historial autorizado, responses: { '200': { description: Historial paginado } } }
+  /agenda:
+    get: { summary: Consultar agenda del tutor, responses: { '200': { description: Agenda paginada } } }
+  /indicadores:
+    get: { summary: Consultar indicadores de programas asignados, responses: { '200': { description: Indicadores } } }
+  /reportes/tutorias:
+    get: { summary: Generar reporte filtrado de programas asignados, responses: { '200': { description: Reporte paginado } } }
+  /reportes/tutorias/exportacion:
+    get: { summary: Exportar reporte CSV, responses: { '200': { description: Archivo CSV } } }
+  /auditoria:
+    get: { summary: Consultar auditoria como administrador, responses: { '200': { description: Auditoria paginada }, '403': { $ref: '#/components/responses/Problem' } } }
+components:
+  parameters:
+    Id: { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+  responses:
+    Problem: { description: Error uniforme, content: { application/problem+json: { schema: { $ref: '#/components/schemas/ProblemDetails' } } } }
+  schemas:
+    ProblemDetails:
+      type: object
+      required: [type, title, status, traceId]
+      properties:
+        type: { type: string }
+        title: { type: string }
+        status: { type: integer }
+        detail: { type: string }
+        instance: { type: string }
+        code: { type: string }
+        traceId: { type: string }
+        errors: { type: object, additionalProperties: { type: array, items: { type: string } } }
