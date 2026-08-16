@@ -64,3 +64,9 @@ body {
 
 .monthly-chart__value { font-weight: 600; }
 .monthly-chart__label { font-size: .8rem; text-transform: capitalize; }
+
+.institution-logo {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
