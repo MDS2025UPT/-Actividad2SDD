@@ -51,32 +51,34 @@ solo a las funciones de mi rol.
 Como administrador, quiero registrar estudiantes con informacion academica para incorporarlos al
 proceso institucional de tutorias.
 
-**Requisitos relacionados**: RF-03, RF-26, RN-01, RN-02, RN-19.
+**Requisitos relacionados**: RF-03, RF-26, RN-01, RN-02, RN-19, RN-23.
 
-**Prueba independiente**: registrar un estudiante valido y probar matricula, correo y campos
-obligatorios invalidos.
+**Prueba independiente**: registrar un estudiante valido y probar matricula, correo, campos
+obligatorios invalidos y confirmacion de contrasena distinta.
 
 **Criterios de aceptacion**:
 
 1. Matricula y correo institucional son unicos y los campos requeridos se validan.
 2. El estudiante queda activo inicialmente y recibe una confirmacion visible del registro.
 3. Los datos invalidos conservan la captura y muestran mensajes comprensibles.
+4. El formulario solicita confirmar la contrasena y no crea la cuenta si ambas capturas no coinciden.
 
 ### HU-03 - Registrar tutor (Prioridad: P1)
 
 Como administrador, quiero registrar tutores vinculados a un programa academico para que puedan
 proporcionar tutorias.
 
-**Requisitos relacionados**: RF-04, RF-05, RF-26, RN-01, RN-03, RN-19.
+**Requisitos relacionados**: RF-04, RF-05, RF-26, RN-01, RN-03, RN-19, RN-23.
 
-**Prueba independiente**: registrar un tutor valido y probar correo, numero de empleado y programa
-invalidos o duplicados.
+**Prueba independiente**: registrar un tutor valido y probar correo, numero de empleado, programa y
+confirmacion de contrasena invalidos o duplicados.
 
 **Criterios de aceptacion**:
 
 1. Numero de empleado y correo institucional son unicos.
 2. El tutor queda asociado a un programa academico y activo inicialmente.
 3. El sistema confirma el registro y comunica los errores de captura con claridad.
+4. El formulario solicita confirmar la contrasena y no crea la cuenta si ambas capturas no coinciden.
 
 ### HU-04 - Configurar disponibilidad (Prioridad: P1)
 
@@ -414,6 +416,7 @@ Como administrador, quiero activar o desactivar usuarios para controlar el acces
 | CE-20 | Perdida de conexion | No se confirma una operacion cuyo resultado no pueda verificarse; se conserva la captura. | "Se perdio la conexion. Verifica el resultado antes de intentarlo de nuevo." |
 | CE-21 | Consulta de informacion ajena | Se niega acceso y no se muestran datos. | "No tienes permiso para consultar esta informacion." |
 | CE-22 | Sesion expirada durante formulario | Se solicita iniciar sesion y se conserva la captura cuando sea posible. | "Tu sesion termino. Inicia sesion para continuar." |
+| CE-23 | Confirmacion de contrasena distinta | No se crea la cuenta y se conserva la captura no sensible. | "La confirmacion de contrasena no coincide." |
 
 ## Requisitos
 
@@ -481,6 +484,8 @@ Como administrador, quiero activar o desactivar usuarios para controlar el acces
 - **RN-20**: Un usuario inactivo no inicia sesion ni crea operaciones.
 - **RN-21**: Indicadores y reportes usan solo el periodo seleccionado.
 - **RN-22**: Las fechas y horas se presentan en la zona horaria institucional.
+- **RN-23**: El alta de estudiantes y tutores requiere una confirmacion de contrasena identica a la
+  contrasena capturada; si no coincide, no se crea la cuenta.
 
 ### Estados de Cita
 

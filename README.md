@@ -23,6 +23,12 @@ Al iniciar sesion, el tutor accede a un panel con enlaces a **Mi agenda** y **Di
 Los formularios muestran alertas de error comprensibles cuando una validacion o regla de negocio no
 permite guardar la informacion.
 
+## Registro de usuarios
+
+Al registrar un estudiante o tutor, el administrador debe capturar la contrasena dos veces. La cuenta
+solo se crea si los campos **Contrasena** y **Confirmar contrasena** coinciden; de lo contrario, el
+formulario muestra un error y conserva los datos restantes para corregirla.
+
 ## SQLite y fechas
 
 SQLite no permite que Entity Framework Core ordene directamente valores `DateTimeOffset`. El historial
