@@ -43,10 +43,15 @@
                     </ul>
                     @if (User.Identity?.IsAuthenticated == true)
                     {
-                        <form asp-controller="Account" asp-action="Logout" method="post" class="d-flex">
-                            @Html.AntiForgeryToken()
-                            <button type="submit" class="btn btn-outline-secondary btn-sm">Cerrar sesion</button>
-                        </form>
+                        var rol = User.IsInRole("Administrador") ? "Administrador" : User.IsInRole("Tutor") ? "Profesor" : User.IsInRole("Estudiante") ? "Alumno" : "Coordinador";
+                        <div class="d-flex align-items-center gap-2 ms-sm-auto mt-2 mt-sm-0">
+                            <span class="navbar-text small">@rol</span>
+                            <span class="navbar-text small">@User.Identity.Name</span>
+                            <form asp-controller="Account" asp-action="Logout" method="post" class="d-flex">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-outline-secondary btn-sm">Cerrar sesion</button>
+                            </form>
+                        </div>
                     }
                 </div>
             </div>

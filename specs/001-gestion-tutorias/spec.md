@@ -45,6 +45,8 @@ solo a las funciones de mi rol.
 5. Un usuario inactivo no puede iniciar sesion.
 6. El usuario puede cerrar sesion y cambiar su contrasena.
 7. Todo usuario autenticado dispone de un boton visible para cerrar sesion.
+8. La barra de navegacion muestra el nombre de la cuenta autenticada y su rol como Administrador,
+   Profesor, Alumno o Coordinador, integrado al diseno visual sin colores de alerta.
 
 ### HU-02 - Registrar estudiante (Prioridad: P1)
 

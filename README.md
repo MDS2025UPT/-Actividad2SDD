@@ -18,6 +18,9 @@ SQLite e Identity con arquitectura Domain, Application, Infrastructure y Web.
 El menu muestra **Cerrar sesion** para cualquier usuario autenticado. Use este boton antes de probar
 el acceso con otro rol; al cerrar la sesion, el panel administrativo vuelve a requerir credenciales.
 
+La barra de navegacion tambien muestra el nombre de la cuenta autenticada y su rol, integrado al
+diseno de la interfaz.
+
 Al iniciar sesion, el tutor accede a un panel con enlaces a **Mi agenda** y **Disponibilidad**.
 
 Los formularios muestran alertas de error comprensibles cuando una validacion o regla de negocio no
