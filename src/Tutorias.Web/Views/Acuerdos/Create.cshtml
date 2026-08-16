@@ -1,0 +1,2 @@
+@model Tutorias.Application.CrearAcuerdo
+<h1>Crear acuerdo</h1><form method="post"><input type="hidden" name="tutoriaId" value="@ViewBag.TutoriaId"/><label>Descripcion <textarea asp-for="Descripcion"></textarea></label><label>Responsable <input asp-for="ResponsableUsuarioId" /></label><label>Fecha compromiso <input asp-for="FechaCompromiso" type="date" /></label><button>Guardar</button></form>

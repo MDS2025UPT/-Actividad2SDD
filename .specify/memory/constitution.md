@@ -1,7 +1,7 @@
 <!--
 Sync Impact Report
-- Version change: plantilla sin version -> 1.0.0
-- Modified principles: ninguno; se reemplazaron los marcadores de la plantilla inicial.
+- Version change: 1.1.1 -> 1.1.2
+- Modified principles: III. Experiencia de Usuario.
 - Added sections: doce principios, restricciones tecnologicas y de alcance, definicion de terminado y gobernanza.
 - Removed sections: ninguno.
 - Follow-up TODOs: ninguno.
@@ -47,6 +47,12 @@ conozca la estructura interna del sistema.
 
 - Cada pantalla DEBE mostrar solo las acciones del rol actual y conservar una navegacion consistente.
   Las acciones principales DEBEN ser faciles de encontrar.
+- El administrador DEBE disponer de una pagina de inicio con accesos directos a todas las funciones
+  que tiene autorizadas, sin exponer acciones de otros roles.
+- El panel administrativo DEBE requerir autenticacion y el rol Administrador en el servidor; ocultar
+  enlaces en la interfaz no constituye autorizacion.
+- Toda sesion autenticada DEBE ofrecer un control visible de cierre de sesion que invalide la sesion
+  actual y redirija al usuario al inicio de sesion.
 - Un estudiante DEBE poder solicitar una cita en un maximo de cinco interacciones principales.
   Los formularios SOLO DEBEN solicitar informacion necesaria.
 - Todos los campos DEBEN tener etiquetas y validaciones comprensibles. Los errores DEBEN indicar
@@ -201,4 +207,4 @@ ratificacion original se conserva y la fecha de ultima enmienda se actualiza en 
 Cada especificacion, plan, tarea y revision DEBE verificar el cumplimiento de esta constitucion.
 Las excepciones aprobadas DEBEN permanecer trazables junto con la funcionalidad afectada.
 
-**Version**: 1.0.0 | **Ratificada**: 2026-08-15 | **Ultima enmienda**: 2026-08-15 | **Estado**: Pendiente de aprobacion
+**Version**: 1.1.2 | **Ratificada**: 2026-08-15 | **Ultima enmienda**: 2026-08-16 | **Estado**: Pendiente de aprobacion

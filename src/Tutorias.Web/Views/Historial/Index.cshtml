@@ -1,0 +1,2 @@
+@model Tutorias.Application.Paged<Tutorias.Application.HistorialItem>
+<h1>Mi historial</h1>@if (!Model.Items.Any()) { <p>No hay informacion para los filtros seleccionados.</p> } else { <ul>@foreach (var item in Model.Items) { <li><strong>@item.Folio</strong>: @item.InicioUtc.LocalDateTime, @item.Tutor, @item.Estado @(item.Tema is null ? "" : " - " + item.Tema)</li> }</ul> }

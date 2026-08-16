@@ -1,0 +1,9 @@
+@{ ViewData["Title"] = "Panel de estudiante"; }
+<section class="mb-4">
+    <h1>Panel de estudiante</h1>
+    <p class="text-muted">Consulta tu seguimiento academico o solicita una nueva cita.</p>
+</section>
+<div class="row row-cols-1 row-cols-md-2 g-4">
+    <div class="col"><a class="card h-100 text-decoration-none text-dark" asp-controller="Citas" asp-action="Solicitar"><div class="card-body"><h2 class="h5">Solicitar cita</h2><p class="mb-0">Agenda una tutoria con un tutor disponible.</p></div></a></div>
+    <div class="col"><a class="card h-100 text-decoration-none text-dark" asp-controller="Historial" asp-action="Index"><div class="card-body"><h2 class="h5">Mi historial</h2><p class="mb-0">Consulta tus citas, tutorias y acuerdos.</p></div></a></div>
+</div>

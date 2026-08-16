@@ -1,0 +1,11 @@
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
+using Tutorias.Domain.Entities;
+using Tutorias.Infrastructure.Identity;
+
+namespace Tutorias.Infrastructure.Persistence;
+public sealed class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : IdentityDbContext<ApplicationUser, IdentityRole<Guid>, Guid>(options) {
+ public DbSet<ProgramaAcademico> Programas => Set<ProgramaAcademico>(); public DbSet<PeriodoAcademico> Periodos => Set<PeriodoAcademico>(); public DbSet<Estudiante> Estudiantes => Set<Estudiante>(); public DbSet<Tutor> Tutores => Set<Tutor>(); public DbSet<Disponibilidad> Disponibilidades => Set<Disponibilidad>(); public DbSet<Cita> Citas => Set<Cita>(); public DbSet<Tutoria> Tutorias => Set<Tutoria>(); public DbSet<Acuerdo> Acuerdos => Set<Acuerdo>(); public DbSet<Justificacion> Justificaciones => Set<Justificacion>(); public DbSet<Auditoria> Auditorias => Set<Auditoria>(); public DbSet<AsignacionCoordinacion> AsignacionesCoordinacion => Set<AsignacionCoordinacion>(); public DbSet<SecuenciaFolioAnual> SecuenciasFolio => Set<SecuenciaFolioAnual>();
+ protected override void OnModelCreating(ModelBuilder b) { base.OnModelCreating(b); b.Entity<ApplicationUser>().HasIndex(x => x.NormalizedEmail).IsUnique(); b.Entity<ProgramaAcademico>().HasIndex(x => x.Nombre).IsUnique(); b.Entity<ProgramaAcademico>().HasIndex(x => x.Clave).IsUnique(); b.Entity<PeriodoAcademico>().HasIndex(x => x.Nombre).IsUnique(); b.Entity<Estudiante>().HasIndex(x => x.Matricula).IsUnique(); b.Entity<Estudiante>().HasIndex(x => x.UsuarioId).IsUnique(); b.Entity<Tutor>().HasIndex(x => x.NumeroEmpleado).IsUnique(); b.Entity<Tutor>().HasIndex(x => x.UsuarioId).IsUnique(); b.Entity<Cita>().HasIndex(x => x.Folio).IsUnique(); b.Entity<Tutoria>().HasIndex(x => x.CitaId).IsUnique(); b.Entity<Justificacion>().HasIndex(x => x.CitaId).IsUnique(); b.Entity<AsignacionCoordinacion>().HasKey(x => new { x.CoordinadorId, x.ProgramaId }); b.Entity<SecuenciaFolioAnual>().HasKey(x => x.Anio); b.Entity<Disponibilidad>().Property(x => x.DiaSemana).HasConversion<int>(); foreach (var type in b.Model.GetEntityTypes()) foreach (var property in type.GetProperties().Where(p => p.ClrType == typeof(DateOnly) || p.ClrType == typeof(TimeOnly))) property.SetColumnType("TEXT"); }
+}

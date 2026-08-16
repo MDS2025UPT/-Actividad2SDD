@@ -1,0 +1,2 @@
+@model Tutorias.Application.CrearTutoria
+<h1>Registrar tutoria</h1><form method="post"><input type="hidden" name="citaId" value="@ViewBag.CitaId"/><label>Tema <input asp-for="Tema" /></label><label>Descripcion <textarea asp-for="Descripcion"></textarea></label><label>Resultado <textarea asp-for="Resultado"></textarea></label><label>Observaciones <textarea asp-for="Observaciones"></textarea></label><button>Guardar</button></form>

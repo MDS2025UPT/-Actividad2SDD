@@ -1,0 +1,6 @@
+@{ ViewData["Title"] = "Panel de tutor"; }
+<section class="mb-4"><h1>Panel de tutor</h1><p class="text-muted">Organiza tu disponibilidad y consulta las citas que debes atender.</p></section>
+<div class="row row-cols-1 row-cols-md-2 g-4">
+    <div class="col"><a class="card h-100 text-decoration-none text-dark" asp-controller="Agenda" asp-action="Index"><div class="card-body"><h2 class="h5">Mi agenda</h2><p class="mb-0">Consulta, confirma y atiende tus citas.</p></div></a></div>
+    <div class="col"><a class="card h-100 text-decoration-none text-dark" asp-controller="Disponibilidades" asp-action="Index"><div class="card-body"><h2 class="h5">Disponibilidad</h2><p class="mb-0">Define los horarios en que puedes atender.</p></div></a></div>
+</div>

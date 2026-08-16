@@ -36,10 +36,15 @@ solo a las funciones de mi rol.
 **Criterios de aceptacion**:
 
 1. Un usuario activo con credenciales validas accede al panel de su rol.
-2. Credenciales incorrectas no dan acceso y muestran un mensaje que no identifica la credencial
+2. El administrador accede a una pagina de inicio con enlaces directos a todas las funciones que
+   tiene autorizadas.
+3. El panel administrativo requiere una sesion autenticada con rol `Administrador`; un usuario no
+   autenticado es dirigido al inicio de sesion y otro rol no puede acceder.
+4. Credenciales incorrectas no dan acceso y muestran un mensaje que no identifica la credencial
    erronea.
-3. Un usuario inactivo no puede iniciar sesion.
-4. El usuario puede cerrar sesion y cambiar su contrasena.
+5. Un usuario inactivo no puede iniciar sesion.
+6. El usuario puede cerrar sesion y cambiar su contrasena.
+7. Todo usuario autenticado dispone de un boton visible para cerrar sesion.
 
 ### HU-02 - Registrar estudiante (Prioridad: P1)
 
@@ -125,6 +130,8 @@ y solicitud simultanea.
    resumen visible.
 4. No se crean citas duplicadas por solicitudes simultaneas ni citas activas superpuestas para el
    tutor o estudiante.
+5. La cita dura 30 minutos, pertenece a un periodo activo que contiene su fecha y solo se puede
+   solicitar con un horario mostrado como disponible.
 
 ### HU-07 - Confirmar cita (Prioridad: P1)
 
@@ -300,6 +307,7 @@ Como tutor, quiero consultar mis citas para organizar las tutorias que debo aten
 1. La agenda muestra solo citas asignadas al tutor y permite filtrar por fecha y estado.
 2. Cada cita muestra estudiante, horario, modalidad y estado en texto.
 3. Las citas proximas se distinguen claramente y los cambios aparecen al actualizar la agenda.
+4. Al iniciar sesion, el tutor accede a un panel con enlaces directos a su agenda y disponibilidad.
 
 ### HU-18 - Consultar indicadores (Prioridad: P1)
 
@@ -443,7 +451,8 @@ Como administrador, quiero activar o desactivar usuarios para controlar el acces
 - **RF-25**: El coordinador debe exportar reportes filtrados en CSV.
 - **RF-26**: El administrador debe administrar usuarios, roles, activacion y desactivacion.
 - **RF-27**: El sistema debe registrar operaciones relevantes en una bitacora de auditoria.
-- **RF-28**: El sistema debe mostrar a cada usuario el panel correspondiente a su rol.
+- **RF-28**: El sistema debe mostrar a cada usuario el panel correspondiente a su rol; el panel del
+  administrador debe incluir accesos directos a todas las funciones que tiene autorizadas.
 - **RF-29**: El sistema debe mostrar citas proximas en los paneles correspondientes.
 
 ### Reglas de Negocio
@@ -456,6 +465,8 @@ Como administrador, quiero activar o desactivar usuarios para controlar el acces
 - **RN-06**: Un tutor no tiene dos citas activas en el mismo intervalo.
 - **RN-07**: Un estudiante no tiene dos citas activas en el mismo intervalo.
 - **RN-08**: Una cita se solicita con al menos 24 horas de anticipacion.
+- **RN-08a**: Una cita dura exactamente 30 minutos, inicia y termina el mismo dia, y pertenece a un
+  periodo academico activo que contiene su fecha.
 - **RN-09**: El estudiante cancela hasta 12 horas antes de la cita.
 - **RN-10**: Solo una cita `Confirmada` puede pasar a `Realizada` o `Inasistencia`.
 - **RN-11**: Una cita tiene como maximo una tutoria.
@@ -491,6 +502,8 @@ Los estados son `Solicitada`, `Confirmada`, `Reprogramada`, `Realizada`, `Inasis
 - **RNF-04**: Las vistas principales cumplen WCAG 2.1 nivel AA y los textos estan inicialmente en
   espanol.
 - **RNF-05**: Los formularios conservan la informacion capturada ante errores de validacion.
+- **RNF-11**: Todo formulario muestra mensajes de error comprensibles para validaciones y reglas de
+  negocio, sin exponer detalles internos.
 - **RNF-06**: Las contrasenas no se almacenan en texto plano y la comunicacion en produccion es
   segura.
 - **RNF-07**: La bitacora registra usuario, fecha y hora, accion, entidad afectada, resultado y

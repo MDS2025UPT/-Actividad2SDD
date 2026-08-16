@@ -1,0 +1,11 @@
+@{ ViewData["Title"] = "Panel de administracion"; }
+<section class="mb-4">
+    <h1>Panel de administracion</h1>
+    <p class="text-muted">Selecciona una funcion para administrar el sistema de tutorias.</p>
+</section>
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    <div class="col"><a class="card h-100 text-decoration-none text-dark" asp-controller="Usuarios" asp-action="Index"><div class="card-body"><h2 class="h5">Usuarios</h2><p class="mb-0">Activar y desactivar accesos.</p></div></a></div>
+    <div class="col"><a class="card h-100 text-decoration-none text-dark" asp-controller="Estudiantes" asp-action="Create"><div class="card-body"><h2 class="h5">Estudiantes</h2><p class="mb-0">Registrar estudiantes.</p></div></a></div>
+    <div class="col"><a class="card h-100 text-decoration-none text-dark" asp-controller="Tutores" asp-action="Create"><div class="card-body"><h2 class="h5">Tutores</h2><p class="mb-0">Registrar tutores.</p></div></a></div>
+    <div class="col"><a class="card h-100 text-decoration-none text-dark" asp-controller="Indicadores" asp-action="Index"><div class="card-body"><h2 class="h5">Indicadores</h2><p class="mb-0">Consultar el seguimiento academico.</p></div></a></div>
+</div>

@@ -111,12 +111,21 @@ API son adaptadores del mismo conjunto de casos de uso; no acceden al contexto d
 - La solicitud y reprogramacion se realizan en una transaccion. Un intervalo entra en conflicto si
   `inicioSolicitado < finExistente` y `finSolicitado > inicioExistente`, considerando como activas
   `Solicitada`, `Confirmada` y `Reprogramada`.
+- La solicitud valida periodo activo, fecha dentro del periodo, intervalo de 30 minutos en un mismo
+  dia y al menos 24 horas de anticipacion. Los horarios publicados aplican las mismas reglas.
+- La configuracion inicial debe incluir un periodo academico activo; sin este catalogo no se permite
+  crear citas aunque existan tutores y disponibilidad.
+- Toda operacion de tutor valida en Application que el recurso pertenece al tutor autenticado; la
+  interfaz nunca es la unica barrera de autorizacion.
 - El folio visible `TUT-AAAA-SECUENCIA` se genera en transaccion mediante una secuencia anual y nunca
   se reutiliza.
 - La logica de estado, anticipacion, cancelacion y transiciones reside en Domain. Application valida
   solicitudes, autorizacion contextual y coordina persistencia.
 - Las consultas de lectura proyectan solo lo necesario, usan paginacion y no seguimiento cuando
   corresponda. Las agregaciones de indicadores se ejecutan en la base de datos.
+- SQLite no admite ordenar `DateTimeOffset` desde EF Core. Historial y agenda filtran en la base y
+  ordenan en memoria antes de paginar; esta excepcion se debe medir antes de adoptarla en consultas
+  de gran volumen.
 
 ## Calidad, Seguridad y Riesgos
 
@@ -124,12 +133,32 @@ API son adaptadores del mismo conjunto de casos de uso; no acceden al contexto d
   produccion, SameSite Lax y cierre de sesiones de usuarios inactivos. No hay registro publico ni JWT.
 - API usa `/api/v1`, JSON, Problem Details con `traceId`, paginacion y codigos HTTP definidos en el
   contrato. Formularios usan anti-forgery; Swagger se restringe o deshabilita en produccion.
+- Los formularios MVC usan un filtro global para presentar reglas de negocio como alertas visibles;
+  la API conserva Problem Details y no revela detalles internos.
 - Evidencias solo admiten PDF, JPG y PNG de hasta 5 MB, con extension, contenido y firma basica cuando
   aplique. Se almacenan con nombre interno fuera de `wwwroot` y se descargan mediante autorizacion.
 - SQLite se valida con pruebas simultaneas. Si la evidencia demuestra concurrencia o volumen
   insuficiente, se documentara la migracion futura a SQL Server o PostgreSQL sin cambiar Domain.
 - Auditoria y registros estructurados incluyen UTC, resultado, usuario, entidad y `traceId`, sin
   secretos, tokens, contrasenas ni contenido de archivos.
+
+## Inicio Administrativo
+
+La pagina de inicio del administrador DEBE funcionar como panel de navegacion central. Debe mostrar
+accesos directos a todas las funciones autorizadas para ese rol, incluidos usuarios, estudiantes,
+tutores, programas, periodos, auditoria e indicadores cuando esten disponibles. El menu y el panel
+NO DEBEN mostrar acciones que el administrador no tenga autorizadas ni sustituir la autorizacion del
+servidor.
+
+La ruta del panel DEBE requerir una sesion autenticada con el rol `Administrador` en el servidor. Un
+usuario no autenticado DEBE ser dirigido al inicio de sesion y un usuario de otro rol DEBE recibir una
+respuesta de acceso denegado.
+
+El tutor DEBE iniciar en un panel propio con accesos a la agenda y a la configuracion de
+disponibilidad. Ambos accesos requieren el rol Tutor en el servidor.
+
+El menu compartido DEBE incluir un boton visible de cierre de sesion para todo usuario autenticado.
+La accion DEBE invalidar la cookie de sesion y redirigir al inicio de sesion.
 
 ## Revalidacion Posterior al Diseno
 

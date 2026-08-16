@@ -1,0 +1,5 @@
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Tutorias.Application;
+namespace Tutorias.Web.Api.V1;
+[ApiController, Route("api/v1/tutores")] public sealed class TutoresController(ITutoriasService service, ITutoresConsulta tutores) : ControllerBase { Guid UserId => Guid.Parse(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)!.Value); [HttpPost, Authorize(Roles = Roles.Administrador)] public async Task<IActionResult> Post(CrearTutor request, CancellationToken ct) { var t = await service.CrearTutorAsync(request, ct); return Created($"/api/v1/tutores/{t.Id}", t); } [HttpPost("{id:guid}/disponibilidades"), Authorize(Roles = Roles.Tutor)] public async Task<IActionResult> Disponibilidad(Guid id, CrearDisponibilidad request, CancellationToken ct) => Created("", await service.CrearDisponibilidadPropiaAsync(UserId, id, request, ct)); [HttpGet("{id:guid}/horarios-disponibles"), Authorize(Roles = Roles.Estudiante)] public Task<IReadOnlyList<DateTimeOffset>> Horarios(Guid id, DateOnly fecha, CancellationToken ct) => tutores.HorariosDeMediaHoraAsync(id, fecha, ct); }

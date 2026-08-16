@@ -1,2 +1,44 @@
-# -Actividad2SDD
- Aplicar el enfoque  en el desarrollo de una aplicación web, partiendo de una especificación clara, verificable y trazable antes de iniciar la implementación.
+# Tutorias Universitarias
+
+Aplicacion ASP.NET Core MVC y API para gestionar tutorias universitarias. Usa .NET 10, EF Core,
+SQLite e Identity con arquitectura Domain, Application, Infrastructure y Web.
+
+## Configuracion local
+
+1. Instale .NET SDK 10 y ejecute `dotnet restore TutoriasUniversitarias.sln`.
+2. Ajuste la cadena `ConnectionStrings:DefaultConnection` y `Institution:TimeZoneId` mediante
+   variables de entorno o `appsettings.Development.local.json` (este archivo no se versiona).
+3. Aplique explicitamente las migraciones cuando existan con
+   `dotnet ef database update --project src/Tutorias.Infrastructure --startup-project src/Tutorias.Web`.
+4. Ejecute `dotnet run --project src/Tutorias.Web` y abra la ruta indicada. Swagger se expone solo
+   en desarrollo en `/swagger`.
+
+## Sesion
+
+El menu muestra **Cerrar sesion** para cualquier usuario autenticado. Use este boton antes de probar
+el acceso con otro rol; al cerrar la sesion, el panel administrativo vuelve a requerir credenciales.
+
+Al iniciar sesion, el tutor accede a un panel con enlaces a **Mi agenda** y **Disponibilidad**.
+
+Los formularios muestran alertas de error comprensibles cuando una validacion o regla de negocio no
+permite guardar la informacion.
+
+## SQLite y fechas
+
+SQLite no permite que Entity Framework Core ordene directamente valores `DateTimeOffset`. El historial
+del estudiante y la agenda del tutor aplican filtros en la base de datos y ordenan las citas en la
+aplicacion antes de paginarlas.
+
+## Reglas de citas
+
+Las citas se solicitan en intervalos de 30 minutos, para fechas del periodo academico activo y con al
+menos 24 horas de anticipacion. El sistema publica solo horarios disponibles, pero valida nuevamente
+todas las reglas y los permisos del tutor o estudiante al guardar.
+
+Antes de solicitar una cita, el administrador debe registrar y activar un periodo academico que
+incluya la fecha elegida. Sin un periodo activo, ninguna solicitud de cita puede guardarse.
+
+## Verificacion
+
+Ejecute `dotnet build TutoriasUniversitarias.sln` y
+`dotnet test TutoriasUniversitarias.sln --no-build`.

@@ -10,7 +10,9 @@
 
 ## Escenarios de Validacion
 
-1. Iniciar sesion con los cuatro roles y comprobar que cada panel y menu solo muestra sus acciones.
+1. Iniciar sesion con los cuatro roles y comprobar que cada panel y menu solo muestra sus acciones;
+   usar el boton Cerrar sesion y verificar que el panel administrativo vuelve a solicitar credenciales.
+2. Iniciar sesion como tutor y comprobar que el panel muestra accesos a Mi agenda y Disponibilidad.
 2. Registrar estudiante y tutor, verificando unicidad de correo, matricula y numero de empleado.
 3. Crear programa, periodo y disponibilidad; intentar un bloque superpuesto y confirmar su rechazo.
 4. Como estudiante, reservar una cita futura en cinco pasos o menos; comprobar folio y estado
@@ -29,5 +31,9 @@
 
 - Las operaciones exitosas muestran confirmacion visible y los errores conservan la captura cuando
   aplica.
+- La solicitud solo publica bloques de 30 minutos con al menos 24 horas de anticipacion y rechaza
+  periodos inactivos, fechas fuera del periodo o recursos no autorizados.
+- Debe existir un periodo academico activo que incluya la fecha de la cita antes de iniciar el flujo
+  de solicitud.
 - Las respuestas API de error siguen `contracts/openapi.yaml` y contienen `traceId`.
 - Las pruebas no dependen de servicios externos ni de orden de ejecucion.

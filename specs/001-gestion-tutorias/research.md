@@ -31,6 +31,10 @@ pruebas de concurrencia controlan el riesgo conocido.
 **Alternativas consideradas**: SQL Server, PostgreSQL, repositorio generico y Unit of Work. Se
 descartan inicialmente por mayor complejidad sin evidencia de necesidad.
 
+**Limitacion documentada**: SQLite no traduce ordenamientos de `DateTimeOffset` en consultas EF Core.
+Historial y agenda aplican primero filtros en SQLite y ordenan en memoria antes de paginar. Si el
+volumen lo requiere, esta decision se reevalua con mediciones o al migrar la persistencia.
+
 ### Concurrencia de citas
 
 **Decision**: validar superposiciones de tutor y estudiante dentro de una transaccion y responder
@@ -39,6 +43,14 @@ conflicto comprensible ante bloqueo o reserva competidora.
 **Razon**: protege la regla critica sin infraestructura distribuida.
 
 **Alternativas consideradas**: colas, bloqueos distribuidos y eventos. Se descartan por exceder el MVP.
+
+### Validacion de reservas
+
+**Decision**: el servidor valida periodo activo, pertenencia de la fecha, anticipacion, duracion de
+30 minutos, intervalo del mismo dia, disponibilidad y propiedad del recurso antes de persistir.
+
+**Razon**: los valores de formulario y API son entradas no confiables; publicar un horario no elimina
+la necesidad de validar la misma regla al reservar.
 
 ### Archivos de justificacion
 
