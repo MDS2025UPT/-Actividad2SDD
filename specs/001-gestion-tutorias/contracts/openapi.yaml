@@ -84,7 +84,7 @@ paths:
   /agenda:
     get: { summary: Consultar agenda del tutor, responses: { '200': { description: Agenda paginada } } }
   /indicadores:
-    get: { summary: Consultar indicadores de programas asignados, responses: { '200': { description: Indicadores } } }
+    get: { summary: Consultar indicadores y solicitudes mensuales de programas autorizados, responses: { '200': { description: Indicadores } } }
   /reportes/tutorias:
     get: { summary: Generar reporte filtrado de programas asignados, responses: { '200': { description: Reporte paginado } } }
   /reportes/tutorias/exportacion:

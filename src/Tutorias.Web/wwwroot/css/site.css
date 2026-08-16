@@ -29,3 +29,38 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+
+.monthly-chart {
+  display: flex;
+  align-items: end;
+  gap: 1rem;
+  min-height: 220px;
+  overflow-x: auto;
+}
+
+.monthly-chart__column {
+  display: grid;
+  grid-template-rows: auto 160px auto;
+  justify-items: center;
+  gap: .5rem;
+  min-width: 56px;
+}
+
+.monthly-chart__track {
+  display: flex;
+  align-items: end;
+  width: 32px;
+  height: 160px;
+  background: var(--bs-gray-200);
+  border-radius: 4px 4px 0 0;
+}
+
+.monthly-chart__bar {
+  width: 100%;
+  min-height: 2px;
+  background: var(--bs-primary);
+  border-radius: 4px 4px 0 0;
+}
+
+.monthly-chart__value { font-weight: 600; }
+.monthly-chart__label { font-size: .8rem; text-transform: capitalize; }

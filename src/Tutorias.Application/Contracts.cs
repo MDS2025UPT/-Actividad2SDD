@@ -11,7 +11,8 @@ public sealed record CrearTutoria(string Tema, string Descripcion, string Result
 public sealed record CrearAcuerdo(string Descripcion, Guid ResponsableUsuarioId, DateOnly FechaCompromiso);
 public sealed record ActualizarAcuerdo(EstadoAcuerdo Estado);
 public sealed record HistorialItem(Guid CitaId, string Folio, DateTimeOffset InicioUtc, EstadoCita Estado, string Tutor, string? Tema, int Acuerdos);
-public sealed record Indicadores(int Solicitadas, int Realizadas, int Canceladas, int Inasistencias, int AcuerdosPendientes, int AcuerdosVencidos);
+public sealed record IndicadorMensual(int Anio, int Mes, int Solicitudes);
+public sealed record Indicadores(int Solicitadas, int Realizadas, int Canceladas, int Inasistencias, int AcuerdosPendientes, int AcuerdosVencidos, IReadOnlyList<IndicadorMensual> SolicitudesMensuales);
 public sealed record UsuarioItem(Guid Id, string Correo, string Nombre, bool Activo, IReadOnlyList<string> Roles);
 public sealed record Paged<T>(IReadOnlyList<T> Items, int Total, int Page, int PageSize);
 public interface ITutoriasService {

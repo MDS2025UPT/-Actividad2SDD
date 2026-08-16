@@ -335,6 +335,10 @@ citas y acuerdos correspondiente.
    rechazadas, y acuerdos pendientes y vencidos.
 3. Un periodo sin informacion muestra ceros; los datos corresponden exclusivamente al periodo
    seleccionado.
+4. El administrador consulta todos los programas y, si no selecciona un periodo, el sistema muestra
+   los indicadores del periodo academico actual.
+5. El panel incluye una grafica de barras con la cantidad de solicitudes registradas por cada mes del
+   periodo consultado, incluidos los meses sin solicitudes.
 
 ### HU-19 - Generar reportes (Prioridad: P2)
 

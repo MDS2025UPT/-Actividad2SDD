@@ -15,7 +15,7 @@ namespace Tutorias.Application.Tests.ReglasCriticas;
 public sealed class TutoriasServiceRulesTests
 {
     [Fact]
-    public async Task Appointment_requires_an_active_period_that_contains_its_date()
+    public async Task Appointment_reactivates_the_period_that_contains_its_date()
     {
         await using var host = await TestHost.CreateAsync();
         var data = await host.SeedAppointmentAsync(new PeriodoAcademico
@@ -26,11 +26,13 @@ public sealed class TutoriasServiceRulesTests
             FechaFin = DateOnly.FromDateTime(DateTime.UtcNow.AddDays(10))
         });
 
-        await Assert.ThrowsAsync<DomainException>(() => host.Service.SolicitarCitaAsync(data.StudentUserId, data.Request));
+        var appointment = await host.Service.SolicitarCitaAsync(data.StudentUserId, data.Request);
+
+        Assert.True((await host.Db.Periodos.FindAsync(appointment.PeriodoId))!.Activo);
     }
 
     [Fact]
-    public async Task Appointment_requires_a_period_that_contains_its_date()
+    public async Task Appointment_creates_a_period_when_existing_period_does_not_contain_its_date()
     {
         await using var host = await TestHost.CreateAsync();
         var data = await host.SeedAppointmentAsync(new PeriodoAcademico
@@ -40,7 +42,13 @@ public sealed class TutoriasServiceRulesTests
             FechaFin = DateOnly.FromDateTime(DateTime.UtcNow.AddDays(20))
         });
 
-        await Assert.ThrowsAsync<DomainException>(() => host.Service.SolicitarCitaAsync(data.StudentUserId, data.Request));
+        var appointment = await host.Service.SolicitarCitaAsync(data.StudentUserId, data.Request);
+
+        var period = await host.Db.Periodos.FindAsync(appointment.PeriodoId);
+
+        Assert.NotNull(period);
+        Assert.True(period.FechaInicio <= DateOnly.FromDateTime(data.Request.InicioUtc.UtcDateTime));
+        Assert.True(period.FechaFin >= DateOnly.FromDateTime(data.Request.InicioUtc.UtcDateTime));
     }
 
     [Fact]
