@@ -385,6 +385,12 @@ namespace Tutorias.Infrastructure.Persistence.Migrations
                     b.Property<bool>("Activo")
                         .HasColumnType("INTEGER");
 
+                    b.Property<int>("Anio")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Cuatrimestre")
+                        .HasColumnType("INTEGER");
+
                     b.Property<bool>("EsActual")
                         .HasColumnType("INTEGER");
 

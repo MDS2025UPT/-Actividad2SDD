@@ -112,6 +112,8 @@ y sin disponibilidad.
 1. La consulta permite seleccionar tutor y fecha.
 2. Solo muestra horarios futuros, activos y no reservados.
 3. Cuando no hay horarios, muestra un mensaje claro y no una agenda vacia sin explicacion.
+4. Los horarios se muestran en la zona horaria institucional, sin que la zona local del navegador
+   modifique la hora configurada por el tutor.
 
 ### HU-06 - Solicitar cita (Prioridad: P1)
 
@@ -132,8 +134,9 @@ y solicitud simultanea.
    resumen visible.
 4. No se crean citas duplicadas por solicitudes simultaneas ni citas activas superpuestas para el
    tutor o estudiante.
-5. La cita dura 30 minutos, pertenece a un periodo activo que contiene su fecha y solo se puede
-   solicitar con un horario mostrado como disponible.
+5. La cita dura 30 minutos y se asigna automaticamente a un periodo activo que contiene su fecha.
+   Si no existe, el sistema crea el cuatrimestre correspondiente; si existe pero esta inactivo, lo
+   reactiva. Solo se puede solicitar con un horario mostrado como disponible.
 
 ### HU-07 - Confirmar cita (Prioridad: P1)
 
@@ -468,8 +471,9 @@ Como administrador, quiero activar o desactivar usuarios para controlar el acces
 - **RN-06**: Un tutor no tiene dos citas activas en el mismo intervalo.
 - **RN-07**: Un estudiante no tiene dos citas activas en el mismo intervalo.
 - **RN-08**: Una cita se solicita con al menos 24 horas de anticipacion.
-- **RN-08a**: Una cita dura exactamente 30 minutos, inicia y termina el mismo dia, y pertenece a un
-  periodo academico activo que contiene su fecha.
+- **RN-08a**: Una cita dura exactamente 30 minutos, inicia y termina el mismo dia, y se asigna
+  automaticamente al periodo academico activo que contiene su fecha. Si no existe, el sistema crea
+  el cuatrimestre del ano correspondiente; si existe pero esta inactivo, lo reactiva.
 - **RN-09**: El estudiante cancela hasta 12 horas antes de la cita.
 - **RN-10**: Solo una cita `Confirmada` puede pasar a `Realizada` o `Inasistencia`.
 - **RN-11**: Una cita tiene como maximo una tutoria.
@@ -483,7 +487,8 @@ Como administrador, quiero activar o desactivar usuarios para controlar el acces
 - **RN-19**: Los registros historicos no se eliminan fisicamente.
 - **RN-20**: Un usuario inactivo no inicia sesion ni crea operaciones.
 - **RN-21**: Indicadores y reportes usan solo el periodo seleccionado.
-- **RN-22**: Las fechas y horas se presentan en la zona horaria institucional.
+- **RN-22**: Las fechas y horas se presentan en la zona horaria institucional. Los horarios de
+  disponibilidad no se convierten a la zona local del navegador al mostrarse.
 - **RN-23**: El alta de estudiantes y tutores requiere una confirmacion de contrasena identica a la
   contrasena capturada; si no coincide, no se crea la cuenta.
 
@@ -526,7 +531,8 @@ Los estados son `Solicitada`, `Confirmada`, `Reprogramada`, `Realizada`, `Inasis
 - **Estudiante**: Usuario con matricula e informacion academica, vinculado a un programa.
 - **Tutor**: Usuario con numero de empleado, programa academico y disponibilidad.
 - **Programa academico**: Catalogo institucional que agrupa estudiantes y tutores.
-- **Periodo academico**: Intervalo institucional para organizar consultas, indicadores y reportes.
+- **Periodo academico**: Intervalo institucional identificado por cuatrimestre y anio, usado para
+  organizar consultas, indicadores y reportes.
 - **Disponibilidad**: Bloque futuro activo o inactivo en el que un tutor puede atender.
 - **Cita**: Solicitud de atencion con folio, horario, modalidad, motivo, estado, estudiante y tutor.
 - **Tutoria**: Registro unico de una sesion realizada, con tema, descripcion y resultado.

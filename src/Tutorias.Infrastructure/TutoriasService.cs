@@ -9,7 +9,7 @@ using Tutorias.Infrastructure.Persistence;
 
 namespace Tutorias.Infrastructure;
 
-public sealed class TutoriasService(ApplicationDbContext db, UserManager<ApplicationUser> users, IHttpContextAccessor http) : ITutoriasService, ITutoresConsulta, IPeriodosConsulta
+public sealed class TutoriasService(ApplicationDbContext db, UserManager<ApplicationUser> users, IHttpContextAccessor http) : ITutoriasService, ITutoresConsulta
 {
     public async Task<Estudiante> CrearEstudianteAsync(CrearEstudiante r, CancellationToken ct = default)
     {
@@ -93,13 +93,14 @@ public sealed class TutoriasService(ApplicationDbContext db, UserManager<Applica
         var tutor = await db.Tutores.SingleOrDefaultAsync(x => x.Id == r.TutorId && x.Activo, ct) ?? throw new DomainException("El horario seleccionado ya no esta disponible.");
         var day = r.InicioUtc.UtcDateTime;
         var appointmentDate = DateOnly.FromDateTime(day);
-        if (!await db.Periodos.AnyAsync(x => x.Id == r.PeriodoId && x.Activo && x.FechaInicio <= appointmentDate && x.FechaFin >= appointmentDate, ct)) throw new DomainException("El periodo academico no esta activo o no corresponde a la fecha seleccionada.");
+        var periodo = await ObtenerOCrearPeriodoActivoAsync(appointmentDate, ct);
         var available = await db.Disponibilidades.AnyAsync(x => x.TutorId == tutor.Id && x.Activa && x.DiaSemana == day.DayOfWeek && TimeOnly.FromDateTime(day) >= x.HoraInicio && TimeOnly.FromDateTime(r.FinUtc.UtcDateTime) <= x.HoraFin, ct);
         if (!available) throw new DomainException("El horario seleccionado ya no esta disponible.");
         await using var tx = await db.Database.BeginTransactionAsync(ct);
-        if (await db.Citas.AnyAsync(x => (x.Estado == EstadoCita.Solicitada || x.Estado == EstadoCita.Confirmada || x.Estado == EstadoCita.Reprogramada) && (x.TutorId == tutor.Id || x.EstudianteId == student.Id) && r.InicioUtc < x.FinUtc && r.FinUtc > x.InicioUtc, ct)) throw new DomainException("Este horario acaba de ser reservado. Elige otro horario.");
+        var citasDeParticipantes = await db.Citas.Where(x => x.Estado != EstadoCita.Realizada && x.Estado != EstadoCita.Inasistencia && x.Estado != EstadoCita.Cancelada).Where(x => x.TutorId == tutor.Id || x.EstudianteId == student.Id).Select(x => new { x.InicioUtc, x.FinUtc }).ToListAsync(ct);
+        if (citasDeParticipantes.Any(x => r.InicioUtc < x.FinUtc && r.FinUtc > x.InicioUtc)) throw new DomainException("Este horario acaba de ser reservado. Elige otro horario.");
         var year = r.InicioUtc.Year; var seq = await db.SecuenciasFolio.FindAsync([year], ct) ?? new SecuenciaFolioAnual { Anio = year }; if (seq.UltimoValor == 0) db.SecuenciasFolio.Add(seq); seq.UltimoValor++;
-        var cita = new Cita { EstudianteId = student.Id, TutorId = tutor.Id, PeriodoId = r.PeriodoId, InicioUtc = r.InicioUtc, FinUtc = r.FinUtc, Motivo = r.Motivo.Trim(), Modalidad = r.Modalidad, Ubicacion = r.Ubicacion, EnlaceVirtual = r.EnlaceVirtual, Folio = $"TUT-{year}-{seq.UltimoValor:D5}" };
+        var cita = new Cita { EstudianteId = student.Id, TutorId = tutor.Id, PeriodoId = periodo.Id, InicioUtc = r.InicioUtc, FinUtc = r.FinUtc, Motivo = r.Motivo.Trim(), Modalidad = r.Modalidad, Ubicacion = r.Ubicacion, EnlaceVirtual = r.EnlaceVirtual, Folio = $"TUT-{year}-{seq.UltimoValor:D5}" };
         db.Citas.Add(cita); await Guardar(ct); await tx.CommitAsync(ct); await Auditar(userId, "Solicitar", "Cita", cita.Id, ct); return cita;
     }
 
@@ -139,11 +140,32 @@ public sealed class TutoriasService(ApplicationDbContext db, UserManager<Applica
         var assigned = db.AsignacionesCoordinacion.Where(x => x.CoordinadorId == userId).Select(x => x.ProgramaId); if (programaId is not null && !await assigned.ContainsAsync(programaId.Value, ct)) throw new UnauthorizedAccessException(); var allowed = programaId is null ? assigned : assigned.Where(x => x == programaId); var tutorIds = db.Tutores.Where(x => allowed.Contains(x.ProgramaId)).Select(x => x.Id); var citas = db.Citas.Where(x => x.PeriodoId == periodoId && tutorIds.Contains(x.TutorId)); var ids = citas.Select(x => x.Id); var tutoriaIds = db.Tutorias.Where(x => ids.Contains(x.CitaId)).Select(x => x.Id); var acuerdos = db.Acuerdos.Where(x => tutoriaIds.Contains(x.TutoriaId)); return new(await citas.CountAsync(x => x.Estado == EstadoCita.Solicitada, ct), await citas.CountAsync(x => x.Estado == EstadoCita.Realizada, ct), await citas.CountAsync(x => x.Estado == EstadoCita.Cancelada, ct), await citas.CountAsync(x => x.Estado == EstadoCita.Inasistencia, ct), await acuerdos.CountAsync(x => x.Estado == EstadoAcuerdo.Pendiente || x.Estado == EstadoAcuerdo.EnProceso, ct), await acuerdos.CountAsync(x => x.Estado != EstadoAcuerdo.Cumplido && x.FechaCompromiso < DateOnly.FromDateTime(DateTime.UtcNow), ct));
     }
     public async Task<IReadOnlyList<UsuarioItem>> UsuariosAsync(CancellationToken ct = default) { var list = await users.Users.OrderBy(x => x.Email).ToListAsync(ct); var result = new List<UsuarioItem>(); foreach (var u in list) result.Add(new(u.Id, u.Email ?? "", $"{u.Nombre} {u.Apellidos}", u.Activo, (await users.GetRolesAsync(u)).ToArray())); return result; }
-    public async Task<IReadOnlyList<PeriodoDisponible>> ActivosAsync(CancellationToken ct = default) => await db.Periodos.AsNoTracking().Where(x => x.Activo).OrderByDescending(x => x.EsActual).ThenByDescending(x => x.FechaInicio).Select(x => new PeriodoDisponible(x.Id, x.Nombre, x.FechaInicio, x.FechaFin)).ToListAsync(ct);
     public async Task CambiarEstadoUsuarioAsync(Guid actorId, Guid userId, bool activo, CancellationToken ct = default) { if (actorId == userId) throw new DomainException("No puedes desactivar tu propio acceso."); var user = await users.FindByIdAsync(userId.ToString()) ?? throw new DomainException("Usuario no encontrado."); user.Activo = activo; var result = await users.UpdateAsync(user); if (!result.Succeeded) throw new DomainException("No fue posible actualizar el usuario."); await users.UpdateSecurityStampAsync(user); await Auditar(actorId, activo ? "Activar" : "Desactivar", "Usuario", userId, ct); }
 
     async Task<ApplicationUser> CrearUsuario(string n, string a, string correo, string password, string role) { var u = new ApplicationUser { UserName = correo, Email = correo, Nombre = n.Trim(), Apellidos = a.Trim() }; var result = await users.CreateAsync(u, password); if (!result.Succeeded) { if (result.Errors.Any(error => error.Code.Contains("Duplicate", StringComparison.OrdinalIgnoreCase))) throw new DomainException("El correo institucional ya esta registrado."); var message = string.Join(" ", result.Errors.Select(error => error.Description)); throw new DomainException(string.IsNullOrWhiteSpace(message) ? "No fue posible registrar el usuario. Verifica los datos capturados." : message); } await users.AddToRoleAsync(u, role); return u; }
     async Task<ProgramaAcademico> ProgramaActivo(Guid id, CancellationToken ct) => await db.Programas.SingleOrDefaultAsync(x => x.Id == id && x.Activo, ct) ?? throw new DomainException("El programa academico no esta disponible.");
+    async Task<PeriodoAcademico> ObtenerOCrearPeriodoActivoAsync(DateOnly fecha, CancellationToken ct)
+    {
+        var periodo = await db.Periodos.Where(x => x.FechaInicio <= fecha && x.FechaFin >= fecha).OrderByDescending(x => x.EsActual).FirstOrDefaultAsync(ct);
+        if (periodo is not null)
+        {
+            if (!periodo.Activo) { periodo.Activo = true; await Guardar(ct); }
+            return periodo;
+        }
+
+        var cuatrimestre = (fecha.Month - 1) / 4 + 1;
+        var inicio = new DateOnly(fecha.Year, (cuatrimestre - 1) * 4 + 1, 1);
+        periodo = new PeriodoAcademico
+        {
+            Nombre = $"{(cuatrimestre == 1 ? "Primer" : cuatrimestre == 2 ? "Segundo" : "Tercer")} cuatrimestre {fecha.Year}",
+            Cuatrimestre = cuatrimestre,
+            Anio = fecha.Year,
+            FechaInicio = inicio,
+            FechaFin = inicio.AddMonths(4).AddDays(-1),
+            EsActual = inicio <= DateOnly.FromDateTime(DateTime.UtcNow) && inicio.AddMonths(4).AddDays(-1) >= DateOnly.FromDateTime(DateTime.UtcNow)
+        };
+        db.Periodos.Add(periodo); await Guardar(ct); return periodo;
+    }
     async Task<Tutor> TutorDeUsuario(Guid id, CancellationToken ct) => await db.Tutores.SingleOrDefaultAsync(x => x.UsuarioId == id && x.Activo, ct) ?? throw new UnauthorizedAccessException();
     async Task<Cita> CitaPropia(Guid id, Guid user, CancellationToken ct) { var c = await db.Citas.FindAsync([id], ct) ?? throw new DomainException("Cita no encontrada."); if (!await db.Tutores.AnyAsync(x => x.Id == c.TutorId && x.UsuarioId == user && x.Activo, ct)) throw new UnauthorizedAccessException(); return c; }
     async Task Guardar(CancellationToken ct) { try { await db.SaveChangesAsync(ct); } catch (DbUpdateException) { throw new DomainException("Este dato ya esta registrado. Verifica la informacion."); } }

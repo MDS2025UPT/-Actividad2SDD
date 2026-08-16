@@ -3,7 +3,7 @@ using Tutorias.Domain.Enums;
 namespace Tutorias.Domain.Entities;
 
 public sealed class ProgramaAcademico { public Guid Id { get; set; } = Guid.NewGuid(); public string Nombre { get; set; } = ""; public string Clave { get; set; } = ""; public bool Activo { get; set; } = true; }
-public sealed class PeriodoAcademico { public Guid Id { get; set; } = Guid.NewGuid(); public string Nombre { get; set; } = ""; public DateOnly FechaInicio { get; set; } public DateOnly FechaFin { get; set; } public bool EsActual { get; set; } public bool Activo { get; set; } = true; }
+public sealed class PeriodoAcademico { public Guid Id { get; set; } = Guid.NewGuid(); public string Nombre { get; set; } = ""; public int Cuatrimestre { get; set; } = 1; public int Anio { get; set; } = DateTime.UtcNow.Year; public DateOnly FechaInicio { get; set; } public DateOnly FechaFin { get; set; } public bool EsActual { get; set; } public bool Activo { get; set; } = true; }
 public sealed class Estudiante { public Guid Id { get; set; } = Guid.NewGuid(); public Guid UsuarioId { get; set; } public string Matricula { get; set; } = ""; public Guid ProgramaId { get; set; } public int Semestre { get; set; } public bool Activo { get; set; } = true; }
 public sealed class Tutor { public Guid Id { get; set; } = Guid.NewGuid(); public Guid UsuarioId { get; set; } public string NumeroEmpleado { get; set; } = ""; public Guid ProgramaId { get; set; } public string? Especialidad { get; set; } public bool Activo { get; set; } = true; }
 public sealed class AsignacionCoordinacion { public Guid CoordinadorId { get; set; } public Guid ProgramaId { get; set; } }

@@ -35,21 +35,21 @@ paths:
     put: { summary: Actualizar programa, parameters: [ { $ref: '#/components/parameters/Id' } ], responses: { '200': { description: Programa actualizado } } }
   /periodos:
     get: { summary: Listar periodos, responses: { '200': { description: Coleccion paginada } } }
-    post: { summary: Crear periodo, responses: { '201': { description: Periodo creado }, '422': { $ref: '#/components/responses/Problem' } } }
+    post: { summary: Crear periodo con cuatrimestre y anio, responses: { '201': { description: Periodo creado }, '422': { $ref: '#/components/responses/Problem' } } }
   /periodos/{id}:
     put: { summary: Actualizar periodo, parameters: [ { $ref: '#/components/parameters/Id' } ], responses: { '200': { description: Periodo actualizado } } }
   /tutores/{id}/disponibilidades:
     get: { summary: Consultar disponibilidad de tutor, parameters: [ { $ref: '#/components/parameters/Id' } ], responses: { '200': { description: Disponibilidades } } }
     post: { summary: Crear disponibilidad, parameters: [ { $ref: '#/components/parameters/Id' } ], responses: { '201': { description: Bloque creado }, '409': { $ref: '#/components/responses/Problem' } } }
   /tutores/{id}/horarios-disponibles:
-    get: { summary: Consultar horarios disponibles futuros, parameters: [ { $ref: '#/components/parameters/Id' } ], responses: { '200': { description: Horarios disponibles } } }
+    get: { summary: Consultar horarios futuros en la zona horaria institucional, parameters: [ { $ref: '#/components/parameters/Id' } ], responses: { '200': { description: Horarios disponibles } } }
   /disponibilidades/{id}:
     put: { summary: Actualizar disponibilidad, parameters: [ { $ref: '#/components/parameters/Id' } ], responses: { '200': { description: Bloque actualizado } } }
   /disponibilidades/{id}/estado:
     patch: { summary: Activar o desactivar bloque futuro, parameters: [ { $ref: '#/components/parameters/Id' } ], responses: { '204': { description: Estado actualizado } } }
   /citas:
     get: { summary: Listar citas autorizadas y paginadas, responses: { '200': { description: Coleccion paginada } } }
-    post: { summary: Solicitar cita, responses: { '201': { description: Cita solicitada }, '409': { $ref: '#/components/responses/Problem' }, '422': { $ref: '#/components/responses/Problem' } } }
+    post: { summary: Solicitar cita; el periodo se crea o reactiva automaticamente por fecha, responses: { '201': { description: Cita solicitada }, '409': { $ref: '#/components/responses/Problem' }, '422': { $ref: '#/components/responses/Problem' } } }
   /citas/{id}:
     get: { summary: Consultar cita autorizada, parameters: [ { $ref: '#/components/parameters/Id' } ], responses: { '200': { description: Cita }, '403': { $ref: '#/components/responses/Problem' } } }
   /citas/{id}/confirmacion:

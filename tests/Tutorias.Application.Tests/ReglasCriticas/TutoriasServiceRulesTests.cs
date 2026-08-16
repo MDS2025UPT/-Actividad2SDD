@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Tutorias.Application;
@@ -42,6 +43,39 @@ public sealed class TutoriasServiceRulesTests
         await Assert.ThrowsAsync<DomainException>(() => host.Service.SolicitarCitaAsync(data.StudentUserId, data.Request));
     }
 
+    [Fact]
+    public async Task Appointment_automatically_assigns_the_active_period_that_contains_its_date()
+    {
+        await using var host = await TestHost.CreateAsync();
+        var period = new PeriodoAcademico
+        {
+            Nombre = "Primer cuatrimestre 2026",
+            Cuatrimestre = 1,
+            Anio = 2026,
+            FechaInicio = DateOnly.FromDateTime(DateTime.UtcNow.AddDays(1)),
+            FechaFin = DateOnly.FromDateTime(DateTime.UtcNow.AddDays(10))
+        };
+        var data = await host.SeedAppointmentAsync(period);
+
+        var appointment = await host.Service.SolicitarCitaAsync(data.StudentUserId, data.Request);
+
+        Assert.Equal(period.Id, appointment.PeriodoId);
+    }
+
+    [Fact]
+    public async Task Appointment_creates_its_academic_period_when_none_exists()
+    {
+        await using var host = await TestHost.CreateAsync();
+        var data = await host.SeedAppointmentAsync(null);
+
+        var appointment = await host.Service.SolicitarCitaAsync(data.StudentUserId, data.Request);
+        var period = await host.Db.Periodos.SingleAsync(x => x.Id == appointment.PeriodoId);
+
+        Assert.Equal((data.Request.InicioUtc.Month - 1) / 4 + 1, period.Cuatrimestre);
+        Assert.Equal(data.Request.InicioUtc.Year, period.Anio);
+        Assert.True(period.Activo);
+    }
+
     [Theory]
     [InlineData(15)]
     [InlineData(60)]
@@ -49,7 +83,7 @@ public sealed class TutoriasServiceRulesTests
     {
         await using var host = await TestHost.CreateAsync();
         var start = DateTimeOffset.UtcNow.AddDays(2);
-        var request = new CrearCita(Guid.NewGuid(), Guid.NewGuid(), start, start.AddMinutes(minutes), "Motivo", ModalidadCita.Presencial, null, null);
+        var request = new CrearCita(Guid.NewGuid(), start, start.AddMinutes(minutes), "Motivo", ModalidadCita.Presencial, null, null);
 
         await Assert.ThrowsAsync<DomainException>(() => host.Service.SolicitarCitaAsync(Guid.NewGuid(), request));
     }
@@ -59,7 +93,7 @@ public sealed class TutoriasServiceRulesTests
     {
         await using var host = await TestHost.CreateAsync();
         var start = new DateTimeOffset(DateTime.UtcNow.AddDays(2).Date.AddHours(23).AddMinutes(45), TimeSpan.Zero);
-        var request = new CrearCita(Guid.NewGuid(), Guid.NewGuid(), start, start.AddMinutes(30), "Motivo", ModalidadCita.Presencial, null, null);
+        var request = new CrearCita(Guid.NewGuid(), start, start.AddMinutes(30), "Motivo", ModalidadCita.Presencial, null, null);
 
         await Assert.ThrowsAsync<DomainException>(() => host.Service.SolicitarCitaAsync(Guid.NewGuid(), request));
     }
@@ -145,23 +179,25 @@ public sealed class TutoriasServiceRulesTests
             return host;
         }
 
-        public async Task<(Guid StudentUserId, CrearCita Request)> SeedAppointmentAsync(PeriodoAcademico period)
+        public async Task<(Guid StudentUserId, CrearCita Request)> SeedAppointmentAsync(PeriodoAcademico? period)
         {
             var studentUserId = Guid.NewGuid();
             var tutor = new Tutor { UsuarioId = Guid.NewGuid() };
             var start = new DateTimeOffset(DateTime.UtcNow.AddDays(2).Date.AddHours(10), TimeSpan.Zero);
             Db.Estudiantes.Add(new Estudiante { UsuarioId = studentUserId, Matricula = $"M{Guid.NewGuid():N}", ProgramaId = Guid.NewGuid(), Semestre = 1 });
             Db.Tutores.Add(tutor);
-            Db.Periodos.Add(period);
+            if (period is not null) Db.Periodos.Add(period);
             Db.Disponibilidades.Add(new Disponibilidad { TutorId = tutor.Id, DiaSemana = start.DayOfWeek, HoraInicio = TimeOnly.FromDateTime(start.UtcDateTime), HoraFin = TimeOnly.FromDateTime(start.AddHours(1).UtcDateTime) });
             await Db.SaveChangesAsync();
-            return (studentUserId, new(tutor.Id, period.Id, start, start.AddMinutes(30), "Motivo", ModalidadCita.Presencial, null, null));
+            return (studentUserId, new(tutor.Id, start, start.AddMinutes(30), "Motivo", ModalidadCita.Presencial, null, null));
         }
 
         public async ValueTask DisposeAsync()
         {
+            await Db.DisposeAsync();
             scope.Dispose();
             await provider.DisposeAsync();
+            SqliteConnection.ClearAllPools();
             if (File.Exists(database)) File.Delete(database);
         }
     }

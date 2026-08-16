@@ -17,7 +17,7 @@
 | Estudiante | Id, usuarioId, matricula, programaId, semestre, activo | Uno a uno con usuario; matricula y usuario unicos; semestre 1 a 15. |
 | Tutor | Id, usuarioId, numeroEmpleado, programaId, especialidad, activo | Uno a uno con usuario; numero y usuario unicos. |
 | ProgramaAcademico | Id, nombre, clave, activo | Nombre y clave unicos; agrupa estudiantes y tutores. |
-| PeriodoAcademico | Id, nombre, fechaInicio, fechaFin, esActual, activo | Inicio anterior a fin; nombre unico; no hay periodos actuales superpuestos. |
+| PeriodoAcademico | Id, nombre, cuatrimestre, anio, fechaInicio, fechaFin, esActual, activo | Inicio anterior a fin; nombre unico; no hay periodos actuales superpuestos. |
 | AsignacionCoordinacion | coordinadorId, programaId | Determina los programas autorizados para el coordinador. |
 | Disponibilidad | Id, tutorId, diaSemana, horaInicio, horaFin, activa | Inicio anterior a fin; no hay bloques activos superpuestos por tutor. |
 | Cita | Id, folio, estudianteId, tutorId, periodoId, inicioUtc, finUtc, motivo, modalidad, ubicacion, enlaceVirtual, estado | Folio unico; inicio anterior a fin; evita intervalos activos superpuestos. |
