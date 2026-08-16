@@ -43,6 +43,8 @@ paths:
     post: { summary: Crear disponibilidad, parameters: [ { $ref: '#/components/parameters/Id' } ], responses: { '201': { description: Bloque creado }, '409': { $ref: '#/components/responses/Problem' } } }
   /tutores/{id}/horarios-disponibles:
     get: { summary: Consultar horarios futuros en la zona horaria institucional, parameters: [ { $ref: '#/components/parameters/Id' } ], responses: { '200': { description: Horarios disponibles } } }
+  /tutores/{id}/dias-disponibles:
+    get: { summary: Consultar los dias con disponibilidad activa del tutor, parameters: [ { $ref: '#/components/parameters/Id' } ], responses: { '200': { description: Dias de la semana disponibles } } }
   /disponibilidades/{id}:
     put: { summary: Actualizar disponibilidad, parameters: [ { $ref: '#/components/parameters/Id' } ], responses: { '200': { description: Bloque actualizado } } }
   /disponibilidades/{id}/estado:

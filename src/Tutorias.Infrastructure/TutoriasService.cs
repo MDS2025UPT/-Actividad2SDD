@@ -53,6 +53,8 @@ public sealed class TutoriasService(ApplicationDbContext db, UserManager<Applica
         return slots.OrderBy(slot => slot).ToList();
     }
 
+    public async Task<IReadOnlyList<DayOfWeek>> DiasDisponiblesAsync(Guid tutorId, CancellationToken ct = default) => await db.Disponibilidades.AsNoTracking().Where(item => item.TutorId == tutorId && item.Activa).Select(item => item.DiaSemana).Distinct().ToListAsync(ct);
+
     public async Task<Disponibilidad> CrearDisponibilidadAsync(Guid tutorId, CrearDisponibilidad r, CancellationToken ct = default)
     {
         var d = new Disponibilidad { TutorId = tutorId, DiaSemana = r.DiaSemana, HoraInicio = r.Inicio, HoraFin = r.Fin }; d.Validar();

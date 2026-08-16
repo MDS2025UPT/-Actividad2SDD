@@ -26,6 +26,9 @@ Al iniciar sesion, el tutor accede a un panel con enlaces a **Mi agenda** y **Di
 Los formularios muestran alertas de error comprensibles cuando una validacion o regla de negocio no
 permite guardar la informacion.
 
+Al solicitar una cita, el selector de fecha muestra solo dias futuros en los que el tutor tiene
+disponibilidad activa. Despues de elegir una fecha, se muestran sus horarios disponibles de 30 minutos.
+
 ## Registro de usuarios
 
 Al registrar un estudiante o tutor, el administrador debe capturar la contrasena dos veces. La cuenta

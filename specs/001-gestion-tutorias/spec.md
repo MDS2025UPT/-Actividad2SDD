@@ -116,6 +116,8 @@ y sin disponibilidad.
 3. Cuando no hay horarios, muestra un mensaje claro y no una agenda vacia sin explicacion.
 4. Los horarios se muestran en la zona horaria institucional, sin que la zona local del navegador
    modifique la hora configurada por el tutor.
+5. La seleccion de fecha solo ofrece dias futuros que coinciden con la disponibilidad activa del
+   tutor elegido.
 
 ### HU-06 - Solicitar cita (Prioridad: P1)
 
