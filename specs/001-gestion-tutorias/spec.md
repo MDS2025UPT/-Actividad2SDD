@@ -521,7 +521,9 @@ Los estados son `Solicitada`, `Confirmada`, `Reprogramada`, `Realizada`, `Inasis
   espanol.
 - **RNF-05**: Los formularios conservan la informacion capturada ante errores de validacion.
 - **RNF-11**: Todo formulario muestra mensajes de error comprensibles para validaciones y reglas de
-  negocio, sin exponer detalles internos.
+   negocio, sin exponer detalles internos.
+- **RNF-12**: El documento OpenAPI se genera correctamente en desarrollo y los errores internos de
+  su generación se registran con `traceId`, sin exponer detalles al cliente.
 - **RNF-06**: Las contrasenas no se almacenan en texto plano y la comunicacion en produccion es
   segura.
 - **RNF-07**: La bitacora registra usuario, fecha y hora, accion, entidad afectada, resultado y

@@ -13,6 +13,10 @@ SQLite e Identity con arquitectura Domain, Application, Infrastructure y Web.
 4. Ejecute `dotnet run --project src/Tutorias.Web` y abra la ruta indicada. Swagger se expone solo
    en desarrollo en `/swagger`.
 
+Si Swagger no puede cargar la definicion, revise los registros de la aplicacion con el `traceId`
+mostrado en la respuesta. Los modelos de solicitud de la API usan nombres de esquema unicos para
+evitar conflictos durante la generacion de OpenAPI.
+
 ## Sesion
 
 El menu muestra **Cerrar sesion** para cualquier usuario autenticado. Use este boton antes de probar
